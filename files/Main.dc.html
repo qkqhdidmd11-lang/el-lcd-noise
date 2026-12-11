@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Main LCD Player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+body{margin:0}
+.dot{font-family:'DotGothic16',ui-monospace,monospace;color:#0B1F2A}
+.bar{width:12px;background:repeating-linear-gradient(to top,#0B1F2A 0 5px,transparent 5px 8px)}
+.btn{display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;color:#E8EEF2;font-family:'DotGothic16',ui-monospace,monospace;font-size:12px;letter-spacing:1px;background:linear-gradient(#4A5963,#2C363E);box-shadow:0 3px 0 #161C21,inset 0 1px 0 rgba(255,255,255,.18)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq{display:inline-block;white-space:nowrap;animation:mq 10s linear infinite}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;gap:20px;background:linear-gradient(#C9D2D8,#AEB9C1)">
+  <div style="width:342px;height:360px;box-sizing:border-box;padding:16px;display:flex;flex-direction:column;gap:10px;border-radius:10px;background:linear-gradient(#7CE8FF,#4CC3E0);box-shadow:inset 0 0 0 4px #2C363E,inset 0 0 24px rgba(11,31,42,.25)">
+    <div style="display:flex;justify-content:space-between;align-items:center;height:22px">
+      <div class="dot" style="display:flex;gap:6px;font-size:12px">
+        <span style="background:#0B1F2A;color:#7CE8FF;padding:2px 6px">LOOP</span>
+        <span style="background:#0B1F2A;color:#7CE8FF;padding:2px 6px">MIX</span>
+        <span style="background:#0B1F2A;color:#7CE8FF;padding:2px 6px">SLEEP</span>
+      </div>
+      <svg width="34" height="16" viewBox="0 0 34 16" role="img" aria-label="Battery 4 of 4"><rect x="0.5" y="0.5" width="29" height="15" fill="none" stroke="#0B1F2A"/><rect x="30" y="5" width="3" height="6" fill="#0B1F2A"/><rect x="3" y="3" width="5" height="10" fill="#0B1F2A"/><rect x="9" y="3" width="5" height="10" fill="#0B1F2A"/><rect x="15" y="3" width="5" height="10" fill="#0B1F2A"/><rect x="21" y="3" width="5" height="10" fill="#0B1F2A"/></svg>
+    </div>
+    <div class="dot" style="font-size:12px;height:12px;line-height:12px">NOW PLAYING</div>
+    <div class="dot" style="height:22px;overflow:hidden;font-size:18px;line-height:22px;border-top:2px solid #0B1F2A;border-bottom:2px solid #0B1F2A"><span class="mq">RAIN + BROWN NOISE + CAMPFIRE &nbsp;&nbsp;&nbsp; RAIN + BROWN NOISE + CAMPFIRE &nbsp;&nbsp;&nbsp;</span></div>
+    <div style="height:110px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px" aria-hidden="true">
+      <div class="bar" style="height:40px"></div><div class="bar" style="height:72px"></div><div class="bar" style="height:96px"></div><div class="bar" style="height:64px"></div><div class="bar" style="height:104px"></div><div class="bar" style="height:80px"></div><div class="bar" style="height:48px"></div><div class="bar" style="height:88px"></div><div class="bar" style="height:56px"></div><div class="bar" style="height:72px"></div><div class="bar" style="height:32px"></div><div class="bar" style="height:64px"></div><div class="bar" style="height:40px"></div><div class="bar" style="height:24px"></div>
+    </div>
+    <div class="dot" style="height:60px;display:flex;flex-direction:column;justify-content:space-between;font-size:14px;line-height:20px">
+      <div style="display:flex;justify-content:space-between"><span>1 RAIN</span><span>70%</span></div>
+      <div style="display:flex;justify-content:space-between"><span>2 BROWN</span><span>50%</span></div>
+      <div style="display:flex;justify-content:space-between"><span>3 CAMPFIRE</span><span>30%</span></div>
+    </div>
+    <div class="dot" style="height:40px;font-size:34px;line-height:40px;letter-spacing:2px;text-align:right">SLEEP 30:00</div>
+  </div>
+  <div style="display:flex;justify-content:center">
+    <div style="width:230px;height:230px;border-radius:50%;box-sizing:border-box;position:relative;background:linear-gradient(#3A4650,#232B32);box-shadow:0 4px 0 #161C21,inset 0 2px 0 rgba(255,255,255,.15)">
+      <button class="btn" aria-label="Play / Pause" style="position:absolute;left:75px;top:75px;width:80px;height:80px;border-radius:50%"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 6l12 11L8 28z" fill="#7CE8FF"/><rect x="22" y="6" width="4" height="22" fill="#7CE8FF"/></svg></button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+    <button class="btn" style="height:56px;border-radius:12px">TIMER</button>
+    <button class="btn" style="height:56px;border-radius:12px">MIXER</button>
+    <button class="btn" style="height:56px;border-radius:12px">SKIN</button>
+    <button class="btn" style="height:56px;border-radius:12px">LIGHT</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
